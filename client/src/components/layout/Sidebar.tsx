@@ -1,14 +1,47 @@
+import {NavLink} from "react-router";
+
+
+interface NavigationItem {
+    name: string;
+    path: string;
+}
+
+const navigationItems: NavigationItem[] = [
+    {
+        name: "Overview",
+        path: "/"
+    },
+    {
+        name: "Growth Map",
+        path: "/growth-map"
+    },
+    {
+        name: "Knowledge Library",
+        path: "/knowledge-library"
+    },
+    {
+        name: "Achievement Vault",
+        path: "/achievement-vault"
+    }
+];
+
 function Sidebar() {
     return (
         <aside className="sidebar">
             <h2>SkillTree</h2>
             <nav className="sidebar-nav">
-                <a href="#">Overview</a>
-                <a href="#">Growth Map</a>
-                <a href="#">Knowledge Library</a>
-            <a href="#">Achievement Vault</a>
-            <a href="#">Career Studio</a>
-            <a href="#">Career Intelligence</a>
+                {navigationItems.map((item) => (
+                <NavLink
+                    to={item.path}
+                    key={item.name}
+                    end={item.path === '/'}
+                    className={({ isActive }) =>
+                    isActive ? 'nav-link active' : 'nav-link'
+                    }
+                >
+                    {item.name}
+                </NavLink>
+                ))} 
         </nav>
         </aside>
     );

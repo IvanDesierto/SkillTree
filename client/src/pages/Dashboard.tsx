@@ -1,4 +1,28 @@
 import StatCard from '../components/ui/StatCard'
+
+const stats = [
+    {
+        title: "Active Roadmaps",
+        value: 5,
+        description: "Number of roadmaps you are currently working on."
+    },
+    {
+        title: "Skills in Progress",
+        value: 12,
+        description: "Skills you're developing."
+    },
+    {
+        title: "Achievements",
+        value: 8,
+        description: "Achievements you've unlocked."
+    },
+    {
+        title: "Overall Progress",
+        value: 67,
+        description: "Your overall progress across all roadmaps."
+    }
+]
+
 function Dashboard() {
     return (
         <div className="dashboard">
@@ -10,33 +34,18 @@ function Dashboard() {
             </header>
             
             <section className="stats-grid">
-                <StatCard 
-                title="Active Roadmaps"
-                value={5}
-                description="Number of roadmaps you are currently working on."
-                />
-                
-                <StatCard
-                title="Skills in Progress"
-                value="12"
-                description="Skills you're developing."
-                />
-                
-                <StatCard
-                title="Achievements"
-                value="8"
-                description="Achievements you've unlocked."
-                />
+                {stats.map((stat) => (
+                    <StatCard
+                        key={stat.title}
+                        title={stat.title}
+                        value={stat.value}
+                        description={stat.description}
+                    />
+                ))}
 
-                <StatCard
-                title="Overall Progress"
-                value="67%"
-                description="Your overall progress across all roadmaps."
-                />
+                        
             </section>
         </div>
-
-    )
+    );
 }
-
-export default Dashboard
+    export default Dashboard
