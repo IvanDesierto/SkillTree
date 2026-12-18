@@ -1,0 +1,26 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Roadmap {
+  id Int @id @default(autoincrement())
+  title String
+  description String
+
+  skills Skill[]
+}
+
+model Skill {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String
+
+  roadmapId   Int
+  roadmap     Roadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+}
